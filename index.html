@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Lethal Ape</title>
+<style>
+  html,body{margin:0;height:100%;background:#05070a;color:#e8e6df;font-family:system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+  canvas{display:block}
+  #menu{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,7,10,.88);z-index:10}
+  #panel{width:min(92vw,380px);text-align:center}
+  h1{font-size:40px;margin:0 0 4px;letter-spacing:3px;color:#d94b3a}
+  .sub{opacity:.7;margin:0 0 18px;font-size:14px}
+  #msg{min-height:20px;color:#e9b44c;font-size:14px;margin-bottom:10px}
+  input{width:100%;box-sizing:border-box;padding:12px;margin:5px 0;border-radius:8px;border:1px solid #333;background:#10151a;color:#fff;font-size:16px}
+  button.big{width:100%;padding:14px;margin:5px 0;border:0;border-radius:8px;background:#d94b3a;color:#fff;font-size:17px;font-weight:700}
+  button.alt{background:#27323b}
+  .row{display:flex;gap:8px}.row input{flex:1}.row button{width:auto;padding:0 18px}
+  #hudTop{position:fixed;top:8px;left:0;right:0;text-align:center;font-size:15px;text-shadow:0 1px 3px #000;pointer-events:none;z-index:5}
+  #hudMsg{position:fixed;top:14%;left:8%;right:8%;text-align:center;font-size:20px;font-weight:700;text-shadow:0 2px 6px #000;pointer-events:none;z-index:5}
+  #menuBtn{position:fixed;top:8px;right:8px;z-index:6;background:#0008;color:#fff;border:0;border-radius:6px;padding:8px 12px;font-size:16px}
+  .btn{position:fixed;z-index:6;width:72px;height:72px;border-radius:50%;background:#ffffff22;border:2px solid #ffffff55;color:#fff;font-weight:700;display:none;align-items:center;justify-content:center;font-size:13px}
+  #bJump{right:22px;bottom:110px}#bGrab{right:112px;bottom:50px}#bRun{right:22px;bottom:20px;width:60px;height:60px}
+  #knob{position:fixed;z-index:6;width:90px;height:90px;border-radius:50%;background:#ffffff1a;border:2px solid #ffffff44;display:none;pointer-events:none}
+  #dead{position:fixed;inset:0;background:rgba(120,0,0,.35);display:none;align-items:center;justify-content:center;font-size:26px;font-weight:800;z-index:4;pointer-events:none;text-align:center}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div id="hudTop"></div>
+<div id="hudMsg"></div>
+<div id="dead">You were caught.<br>Waiting for the round to end…</div>
+<button id="menuBtn" style="display:none">☰</button>
+<div id="knob"></div>
+<div class="btn" id="bJump">JUMP</div>
+<div class="btn" id="bGrab">GRAB</div>
+<div class="btn" id="bRun">RUN</div>
+<div id="menu"><div id="panel">
+  <h1>LETHAL APE</h1>
+  <p class="sub">Scavenge scrap. Don't make noise. Don't get caught.</p>
+  <div id="msg"></div>
+  <input id="name" maxlength="14" placeholder="Your name" autocomplete="off">
+  <div id="firstRun"><button class="big" id="bStart">Start (tutorial)</button></div>
+  <div id="mainMenu" style="display:none">
+    <button class="big" id="bQuick">Quick play</button>
+    <div class="row"><input id="code" maxlength="8" placeholder="Room code" autocapitalize="characters"><button class="big alt" id="bJoin">Join</button></div>
+    <button class="big alt" id="bNew">Create private room</button>
+    <button class="big alt" id="bTut">Replay tutorial</button>
+  </div>
+  <p class="sub" style="margin-top:14px">Desktop: WASD, mouse, Space, Shift, E &nbsp;·&nbsp; Phone: touch controls &nbsp;·&nbsp; VR: press Enter VR (bottom)</p>
+</div></div>
+<script type="module" src="game.js"></script>
+</body>
+</html>
